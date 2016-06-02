@@ -1,0 +1,20 @@
+# 实现优雅链接
+# Author: Rex
+
+# 原始: /api/user/logout
+# 替换: /api/api.php?_module=user&_action=logout
+
+# 原始: /api/setting/get?key=repair_status
+# 替换: /api/api.php?_module=setting&_action=get&key=repair_status
+
+<IfModule mod_rewrite.c>
+
+	RewriteEngine on
+
+	RewriteCond %{REQUEST_URI} api/(.+?)/(.+?)@(.+) [NC]
+	RewriteRule api/(.+?)/(.+?)@(.*) /zfjoffice-test/api/api.php?_module=$1&_action=$2&$3 [L]
+
+	RewriteCond %{REQUEST_URI} api/(.+?)/(.+) [NC]
+	RewriteRule api/(.+?)/(.+) /zfjoffice-test/api/api.php?_module=$1&_action=$2 [L]
+
+</IfModule>
