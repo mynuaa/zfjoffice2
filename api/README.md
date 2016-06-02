@@ -2,20 +2,20 @@
 
 ## 文件结构
 
-```
+```text
 api
 |---includes
-|   |---Action.class.php - 注册和执行动作
-|   \---User.class.php - 用户类
+|   |---Action.class.php  注册和执行动作
+|   \---User.class.php    用户类
 |---module
-|   |---module1 - 模块1
-|   |   |---action1 - 动作1.1
-|   |   \---action2 - 动作1.2
-|   |---module2 - 模块2
-|   |   \---action1 - 动作2.1
-|   \---modulex - 模块x
-|       \---actionx - 动作x.x
-\---api.php - 应用的主入口
+|   |---module1           模块1
+|   |   |---action1       动作1.1
+|   |   \---action2       动作1.2
+|   |---module2           模块2
+|   |   \---action1       动作2.1
+|   \---modulex           模块x
+|       \---actionx       动作x.x
+\---api.php               应用的主入口
 ```
 
 一般来说，如果只需要添加一般的新功能，只需要修改 `module` 文件夹即可。
