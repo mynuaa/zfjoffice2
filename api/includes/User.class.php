@@ -26,9 +26,10 @@ class User {
 		}
 	}
 	public static function login($myauth_info) {
-		$_SESSION['access_token'] = $myauth_info;
-		$oauth = file_get_contents(CURL_HOST . '/sso/?page=oauth&access_token=' . $_SESSION['access_token'] . '&uid');
+		// 通过向 sso 中传入 myauth_info 来获取用户的 uid
+		$oauth = file_get_contents(CURL_HOST . "/sso/?page=oauth&access_token={$myauth_info}&uid");
 		$oauth = json_decode($oauth, true);
+		// 查找办公系统中是否有此用户
 		$result = DB::getOne("SELECT * FROM `user` WHERE `user_id` = " . intval($oauth['uid']));
 		if ($result) {
 			self::$uid = $_SESSION['user']['uid'] = $result['user_id'];
@@ -37,9 +38,11 @@ class User {
 			self::$realname = $_SESSION['user']['realname'] = $result['realname'];
 			self::$mobile = $_SESSION['user']['mobile'] = $result['mobile'];
 			self::$privilege = $_SESSION['user']['privilege'] = $GLOBALS['group'][$result['group']];
+			return true;
 		}
 		else {
 			self::logout();
+			return false;
 		}
 	}
 	public static function logout() {

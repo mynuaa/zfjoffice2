@@ -8,4 +8,4 @@ $UserLogoutAction = function($params) {
 	];
 };
 
-Action::register('user.logout', $UserLogoutAction, []);
+Action::register('get', 'user.logout', $UserLogoutAction, []);

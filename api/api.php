@@ -12,17 +12,22 @@ require_once 'includes/User.class.php';
 require_once 'includes/Action.class.php';
 
 // 获取用户登录信息
-User::login();
-
-header('Content-type: application/json');
+User::initialize();
 
 $return = [];
 
 if (file_exists("module/{$_GET['_module']}/{$_GET['_action']}.php")) {
 	require_once "module/{$_GET['_module']}/{$_GET['_action']}.php";
+	$content = file_get_contents('php://input');
+	$content = json_decode($content, true);
 	$params = $_GET;
 	unset($params['_module']);
 	unset($params['_action']);
+	if (strtolower($_SERVER['REQUEST_METHOD']) == 'post') {
+		foreach ($content as $key => $value) {
+			$params[$key] = $value;
+		}
+	}
 	$return = Action::execute("{$_GET['_module']}.{$_GET['_action']}", $params);
 }
 else {
@@ -32,4 +37,5 @@ else {
 	];
 }
 
+header('Content-type: application/json');
 echo json_encode($return, JSON_UNESCAPED_UNICODE);
